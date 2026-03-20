@@ -1,61 +1,49 @@
-let tl = gsap.timeline();
+const tl_loader =gsap.timeline();
 
-// Loader animations (same time start)
-tl.from('.loader h1', {
-  duration: 2,
-  x: 800
-}, "start")
+tl_loader.from('.loader h1',{
+    duration: 1,
+    x: 800
+},)
 
-.from('.loader h2', {
-  duration: 2,
-  x: -800
-}, "start")
+tl_loader.from('.loader h2',{
+    duration :1,
+    x: -800
+},)
 
-// Logo
-.from('.logo span', {
-  duration: 1,
-  scale: 0,
-  ease: "power2.out"
-}, "-=0.5")
+tl_loader.from('.logo h1',{
+    duration: 1,
+    y: -100
+},)
 
-// Navbar items
-.from('nav ul li', {
-  duration: 1,
-  y: -250,
-  ease: "expo.out",
-  stagger: 0.3
+tl_loader.from('.menu ul li',{
+    duration: 1,
+    y:-100,
+    ease: "expo.inOut",
+    stagger:0.3
 })
 
-// Heading text
-.from('.h1 h1', {
-  duration: 1.2,
-  y: 250,
-  skewY: 20,
-  stagger: 0.5
+
+
+// let tl = gsap.timeline();
+
+tl_loader.from('.h1 h1',{
+    duration: 1.2,
+    y:250,
+    skewY:20,
+    stagger:0.5,
+    opacity: 0
+})
+tl_loader.from('.content p',{
+    duration: 0.8,
+    y: 30,
+    opacity: 0
 })
 
-// Paragraph
-.from('.content p', {
-  duration: 0.8,
-  y: -30,
-  opacity: 0
-})
-
-// Button
 .from('.content > a', {
   duration: 1,
-  x: -window.innerWidth,
+  x: -100,
   opacity: 0,
-  ease: "expo.out"
-})
-
-// Social icons
-.from('.social ul li a', {
-  duration: 1,
-  y: 250,
-  opacity: 0,
-  stagger: 0.3,
-  ease: "expo.out"
+  ease: "expo.Out"
 })
 
 // Images
@@ -76,36 +64,18 @@ tl.from('.loader h1', {
   opacity: 0
 })
 
-// Background reveal
-.to('.one .bg', {
-  duration: 1,
-  height: "0%",
-  ease: "expo.out"
-})
+.from('.one img',{
+    duration: 1,
+    scale:1.5,
 
-.from('.one img', {
-  duration: 1,
-  scale: 1.5
-}, "-=0.8")
+},"-=0.8")
+.from('.three img',{
+    duration: 1,
+    scale:1.5,
 
-.to('.two .bg2', {
-  duration: 1,
-  height: "0%",
-  ease: "expo.out"
-}, "-=1")
+},"-=0.8")
+.from('.two img',{
+    duration: 1,
+    scale:1.5,
 
-.from('.two img', {
-  duration: 1,
-  scale: 1.5
-}, "-=0.8")
-
-.to('.three .bg3', {
-  duration: 1,
-  height: "0%",
-  ease: "expo.out"
-}, "-=1")
-
-.from('.three img', {
-  duration: 1,
-  scale: 1.5
-}, "-=0.8");
+},"-=0.8")
